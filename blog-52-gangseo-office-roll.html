@@ -60,6 +60,26 @@
             .related-grid { grid-template-columns: 1fr; }
         }
     </style>
+    <style>
+        .need-solve { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0; }
+        .need-solve div { padding: 20px 22px; border-radius: 14px; background: #f6f3ee; }
+        .need-solve div + div { background: #ece4d8; }
+        .need-solve span { display: block; font-size: 13px; font-weight: 700; color: #9c7652; margin-bottom: 6px; }
+        .need-solve p { margin: 0 !important; font-size: 16px; line-height: 1.7; }
+        .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 28px 0; }
+        .ba-grid figure { position: relative; margin: 0; }
+        .ba-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; display: block; }
+        .ba-grid b { position: absolute; top: 12px; left: 12px; padding: 5px 12px; border-radius: 999px; font-size: 12px; letter-spacing: .06em; background: #222; color: #fff; }
+        .ba-grid figure + figure b { background: #fff; color: #222; }
+        .post-faq details { border-bottom: 1px solid #e5e1da; padding: 16px 0; }
+        .post-faq summary { cursor: pointer; font-weight: 700; list-style: none; }
+        .post-faq summary::before { content: "Q. "; color: #9c7652; }
+        .post-faq details p { margin: 10px 0 0 !important; }
+        .cta-event { display: inline-block; margin-bottom: 12px; padding: 6px 16px; border-radius: 999px; background: #9c7652; color: #fff; font-size: 14px; font-weight: 700; }
+        .cta-steps { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 0 0 20px; padding: 0; list-style: none; }
+        .cta-steps li { padding: 8px 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; color: rgba(255,255,255,.9); font-size: 14px; }
+        @media (max-width: 640px) { .need-solve, .ba-grid { grid-template-columns: 1fr; } }
+    </style>
 </head>
 <body>
 
@@ -93,6 +113,11 @@
             </ul>
         </div>
 
+        <div class="need-solve">
+            <div><span>고객님 고민</span><p>여러 사람이 함께 쓰는 사무실이라, 깔끔하면서도 안전한 블라인드가 필요했어요.</p></div>
+            <div><span>드리움 제안</span><p>겉보기엔 일반 롤스크린 그대로, 원단만 방염 처리된 제품으로 두 장 나눠 시공했습니다.</p></div>
+        </div>
+
         <h2>사무실 창 — 롤스크린 두 장</h2>
 
         <figure class="post-figure">
@@ -116,6 +141,14 @@
 
         <p>겉보기와 작동 방식은 일반 롤스크린과 같지만 원단이 <strong>방염 처리</strong>된 제품이에요. 여러 사람이 쓰는 사무 공간이라 안전까지 챙겨 드렸습니다.</p>
 
+        <h2>자주 묻는 질문</h2>
+        <div class="post-faq">
+            <details><summary>방염 롤스크린은 일반 롤스크린과 모양이 다른가요?</summary><p>아니요, 겉모습과 작동 방식은 같아요. 원단만 방염 처리된 제품입니다.</p></details>
+            <details><summary>사무실도 방염 원단이 꼭 필요한가요?</summary><p>건물 용도와 규모에 따라 달라요. 건물 관리 쪽에 먼저 확인해 보시고, 실측 때 함께 상담해 드려요.</p></details>
+        </div>
+
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "방염 롤스크린은 일반 롤스크린과 모양이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요, 겉모습과 작동 방식은 같아요. 원단만 방염 처리된 제품입니다."}}, {"@type": "Question", "name": "사무실도 방염 원단이 꼭 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "건물 용도와 규모에 따라 달라요. 건물 관리 쪽에 먼저 확인해 보시고, 실측 때 함께 상담해 드려요."}}]}</script>
+
         <p>드리움은 <strong>광명 본사에서 직접 실측하고 시공</strong>하며, 서울·경기·인천 전 지역 방문 견적을 무료로 진행합니다. 원단 샘플을 들고 찾아가 창에 직접 대 보며 상담해 드려요.</p>
     </article>
 
@@ -129,11 +162,13 @@
 
     <!-- CTA -->
     <div class="post-cta">
+        <span class="cta-event">이번 달 예약 시 10% 할인</span>
         <h3>커튼 · 블라인드, 무료로 견적받아 보세요</h3>
         <p>공간에 맞게 제품 추천부터 맞춤 시공까지 · 서울·경기·인천 무료 방문 견적</p>
+        <ul class="cta-steps"><li>① 창 사진 · 사이즈 보내기</li><li>② 샘플 들고 무료 실측</li><li>③ 맞춤 제작 · 직접 시공</li></ul>
         <div class="cta-buttons">
             <a href="tel:010-8353-5979" class="btn btn-light">📞 전화 상담</a>
-            <a href="http://pf.kakao.com/_XXXXXX" target="_blank" class="btn btn-kakao">💬 카톡 상담</a>
+            <a href="https://pf.kakao.com/_PJixjX" target="_blank" class="btn btn-kakao">💬 카톡 상담</a>
             <a href="inquiry.html" class="btn btn-primary">📋 견적 신청</a>
         </div>
     </div>

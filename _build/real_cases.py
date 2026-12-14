@@ -1,11 +1,32 @@
 # 드리움 실제 시공 후기 페이지 생성 (blog-16 ~). 사진은 결앤빛 저장소 _blog/ 의 개인정보 처리된 사진을 사용
-import os, re, html
+import os, json, re, html
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = "/home/user/test/_blog"
 DATE = "2026.10.22"; LASTMOD = "2026-10-22"
 TEMPLATE = open(os.path.join(ROOT, "blog-14-wonjong-sheer.html"), encoding="utf-8").read()
 HEAD_CSS = TEMPLATE[TEMPLATE.index("<style>"):TEMPLATE.index("</style>") + 8]
+HEAD_CSS += """
+    <style>
+        .need-solve { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0; }
+        .need-solve div { padding: 20px 22px; border-radius: 14px; background: #f6f3ee; }
+        .need-solve div + div { background: #ece4d8; }
+        .need-solve span { display: block; font-size: 13px; font-weight: 700; color: #9c7652; margin-bottom: 6px; }
+        .need-solve p { margin: 0 !important; font-size: 16px; line-height: 1.7; }
+        .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 28px 0; }
+        .ba-grid figure { position: relative; margin: 0; }
+        .ba-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; display: block; }
+        .ba-grid b { position: absolute; top: 12px; left: 12px; padding: 5px 12px; border-radius: 999px; font-size: 12px; letter-spacing: .06em; background: #222; color: #fff; }
+        .ba-grid figure + figure b { background: #fff; color: #222; }
+        .post-faq details { border-bottom: 1px solid #e5e1da; padding: 16px 0; }
+        .post-faq summary { cursor: pointer; font-weight: 700; list-style: none; }
+        .post-faq summary::before { content: "Q. "; color: #9c7652; }
+        .post-faq details p { margin: 10px 0 0 !important; }
+        .cta-event { display: inline-block; margin-bottom: 12px; padding: 6px 16px; border-radius: 999px; background: #9c7652; color: #fff; font-size: 14px; font-weight: 700; }
+        .cta-steps { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 0 0 20px; padding: 0; list-style: none; }
+        .cta-steps li { padding: 8px 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; color: rgba(255,255,255,.9); font-size: 14px; }
+        @media (max-width: 640px) { .need-solve, .ba-grid { grid-template-columns: 1fr; } }
+    </style>"""
 TAIL = TEMPLATE[TEMPLATE.index("    <!-- 공통 푸터"):]
 
 C = [
@@ -571,6 +592,9 @@ C = [
   area=("area-songdo.html","송도 커튼·블라인드 시공","송도·연수·동춘"), prod=("combi","콤비 블라인드 보기","줄 하나로 채광·시선 조절"),
   cta="커튼 · 블라인드, 무료로 견적받아 보세요"),
  dict(n=50, slug="yeongdeungpo-white-wood", src="35-yeongdeungpo-trumpworld", date="2026.12.09",
+  need="창가에 바 테이블을 두고 카페처럼 쓰는 공간인데, 창이 전부 이어진 연창이었어요.",
+  solve="한 장으로 크게 달지 않고 샤시 기준 4장으로 나눠, 밝은 화이트 우드블라인드로 시공했습니다.",
+  faq=[("연창은 꼭 나눠서 달아야 하나요?","꼭은 아니지만, 샤시 선에 맞춰 나누면 창마다 따로 조절할 수 있고 한 장이 가벼워져 오래 쓰기 좋아요."),("화이트 우드는 때가 잘 타지 않나요?","슬랫이 매끈해서 마른 천이나 먼지떨이로 가볍게 닦아 주면 됩니다.")],
   h1="영등포 대우트럼프월드 시공 후기<br>바 테이블 창가 화이트 우드블라인드",
   title="영등포 대우트럼프월드 우드블라인드 시공 후기 | 연창 4장 분할 | 드리움",
   desc="영등포 대우트럼프월드의 바 테이블을 놓고 카페처럼 쓰는 창가에, 이어진 연창을 샤시 기준 4장으로 나눠 화이트 우드블라인드를 시공한 실제 후기입니다.",
@@ -586,6 +610,10 @@ C = [
   area=("area-yeongdeungpo.html","영등포구 커튼·블라인드 시공","여의도·영등포·당산"), prod=("wood","우드 블라인드 보기","따뜻한 질감의 블라인드"),
   cta="커튼 · 블라인드, 무료로 견적받아 보세요"),
  dict(n=51, slug="yeongdeungpo-office-combi", src="36-yeongdeungpo-dreamtower", date="2026.12.10",
+  need="길게 이어진 통유리 연창이라 바깥 건물과 시선이 그대로 마주 보는 사무공간이었어요.",
+  solve="연창을 7장으로 나눠 자리마다 따로 조절되게 하고, 칙칙하지 않은 아이보리 콤비로 맞췄습니다.",
+  ba=("A6","A3"),
+  faq=[("사무실 통창은 몇 장으로 나눠야 하나요?","창틀(샤시) 선과 책상 위치를 보고 정해요. 자리마다 따로 조절할 수 있게 나누는 게 보통 편합니다."),("사무실 콤비는 무슨 색이 무난한가요?","천장 · 벽이 흰색이면 아이보리나 화이트가 밝고 깔끔해요.")],
   h1="영등포 이앤씨 드림타워 사무실 시공 후기<br>연창 7장 분할 아이보리 콤비",
   title="영등포 사무실 콤비블라인드 시공 후기 | 이앤씨 드림타워 아이보리 | 드리움",
   desc="영등포 이앤씨 드림타워의 사무공간 연창을 7장으로 나눠, 칙칙하지 않은 아이보리 콤비블라인드로 시공한 실제 후기입니다.",
@@ -593,9 +621,7 @@ C = [
   cat="시공 후기 · 블라인드", loc="서울 영등포 · 사무실", what="아이보리 콤비블라인드",
   info=[("위치","서울 영등포구 이앤씨 드림타워"),("공간","사무공간 · 탕비실 쪽 통창"),("제품","콤비블라인드 (아이보리)"),("구성","연창 · 총 7장 분할")],
   intro="이번 현장은 <strong>영등포 이앤씨 드림타워</strong>의 사무공간입니다. 길게 이어진 연창을 <strong>7장</strong>으로 나눠 <strong>아이보리 콤비블라인드</strong>를 시공했어요.",
-  sec=[("시공 전",[("A6","영등포 사무실 블라인드 시공 전 통유리 창","시공 전")],
-        ["블라인드 없이 바깥 건물과 시선이 그대로 마주 보는 통유리 창이었어요."]),
-       ("아이보리 콤비 — 연창 7장 분할",[("A1","영등포 이앤씨 드림타워 사무실 아이보리 콤비블라인드","사무공간 전체"),("A2","연창을 나눠 내린 콤비블라인드","7장으로 나눈 모습"),("A3","탕비실 쪽 창 콤비블라인드","탕비실 쪽 창")],
+  sec=[("아이보리 콤비 — 연창 7장 분할",[("A1","영등포 이앤씨 드림타워 사무실 아이보리 콤비블라인드","사무공간 전체"),("A2","연창을 나눠 내린 콤비블라인드","7장으로 나눈 모습"),("A3","탕비실 쪽 창 콤비블라인드","탕비실 쪽 창")],
         ["창이 길게 이어져 한 장으로 크게 달지 않고 <strong>총 7장</strong>으로 나눴어요. 자리마다 필요한 만큼만 따로 조절할 수 있습니다.","색상은 <strong>아이보리</strong>로 골라 사무실이 칙칙해 보이지 않고 흰 천장 · 벽과 자연스럽게 어울리게 했어요."]),
        ("콤비 원단 디테일",[("A5","아이보리 콤비블라인드 원단 디테일","줄무늬로 빛 조절")],
         ["줄무늬를 겹치면 시선을 가리고, 엇갈리게 두면 바깥이 은은하게 보여 업무 중 햇빛 조절이 편해요."])],
@@ -603,6 +629,9 @@ C = [
   area=("area-yeongdeungpo.html","영등포구 커튼·블라인드 시공","여의도·영등포·당산"), prod=("combi","콤비 블라인드 보기","줄 하나로 채광·시선 조절"),
   cta="커튼 · 블라인드, 무료로 견적받아 보세요"),
  dict(n=52, slug="gangseo-office-roll", src="37-gangseo-office", date="2026.12.14",
+  need="여러 사람이 함께 쓰는 사무실이라, 깔끔하면서도 안전한 블라인드가 필요했어요.",
+  solve="겉보기엔 일반 롤스크린 그대로, 원단만 방염 처리된 제품으로 두 장 나눠 시공했습니다.",
+  faq=[("방염 롤스크린은 일반 롤스크린과 모양이 다른가요?","아니요, 겉모습과 작동 방식은 같아요. 원단만 방염 처리된 제품입니다."),("사무실도 방염 원단이 꼭 필요한가요?","건물 용도와 규모에 따라 달라요. 건물 관리 쪽에 먼저 확인해 보시고, 실측 때 함께 상담해 드려요.")],
   h1="강서구 사무실 시공 후기<br>방염 원단 롤스크린 두 장",
   title="강서구 사무실 롤스크린 시공 후기 | 방염 원단 | 드리움",
   desc="서울 강서구의 한 사무실 창에 일반 롤스크린 형태로, 방염 처리된 원단을 써서 두 장으로 나눠 시공한 실제 후기입니다.",
@@ -634,6 +663,11 @@ def page(c):
     pics = []; body = [f'<p>안녕하세요, 수도권 커튼·블라인드 전문 <strong>드리움 커튼&블라인드</strong>입니다. {c["intro"]}</p>',
         '<div class="post-info-box">\n            <h3>이번 시공 요약</h3>\n            <ul>\n' +
         "\n".join(f'                <li><strong>{k}</strong> · {v}</li>' for k, v in c["info"]) + "\n            </ul>\n        </div>"]
+    if c.get("need") and c.get("solve"):
+        body.append(f'<div class="need-solve">\n            <div><span>고객님 고민</span><p>{c["need"]}</p></div>\n            <div><span>드리움 제안</span><p>{c["solve"]}</p></div>\n        </div>')
+    if c.get("ba"):
+        img(c["src"], c["ba"][0], f'real-{c["slug"]}-before.jpg'); img(c["src"], c["ba"][1], f'real-{c["slug"]}-after.jpg')
+        body.append(f'<h2>시공 전 · 후</h2>\n        <div class="ba-grid">\n            <figure><b>BEFORE</b><img src="images/blog/real-{c["slug"]}-before.jpg" alt="{c["loc"]} 시공 전" loading="lazy"></figure>\n            <figure><b>AFTER</b><img src="images/blog/real-{c["slug"]}-after.jpg" alt="{c["loc"]} {c["what"]} 시공 후" loading="lazy"></figure>\n        </div>')
     k = 0
     for h2, figs, paras in c["sec"]:
         body.append(f"<h2>{h2}</h2>")
@@ -641,6 +675,10 @@ def page(c):
             k += 1; name = f'real-{c["slug"]}-{k}.jpg'; img(c["src"], key, name); pics.append(name)
             body.append(f'<figure class="post-figure">\n            <img src="images/blog/{name}" alt="{alt}" loading="lazy">\n            <figcaption>{cap}</figcaption>\n        </figure>')
         body += [f"<p>{p}</p>" for p in paras]
+    if c.get("faq"):
+        body.append('<h2>자주 묻는 질문</h2>\n        <div class="post-faq">\n' + "\n".join(f'            <details><summary>{q}</summary><p>{a}</p></details>' for q, a in c["faq"]) + '\n        </div>')
+        faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in c["faq"]]}, ensure_ascii=False)
+        body.append(f'<script type="application/ld+json">{faq_ld}</script>')
     body.append('<p>드리움은 <strong>광명 본사에서 직접 실측하고 시공</strong>하며, 서울·경기·인천 전 지역 방문 견적을 무료로 진행합니다. 원단 샘플을 들고 찾아가 창에 직접 대 보며 상담해 드려요.</p>')
     plain = re.sub("<[^>]+>", "", c["h1"].replace("<br>", " "))
     rel = [x for x in C if x is not c][:0]
@@ -703,11 +741,13 @@ def page(c):
 
     <!-- CTA -->
     <div class="post-cta">
+        <span class="cta-event">이번 달 예약 시 10% 할인</span>
         <h3>{c["cta"]}</h3>
         <p>공간에 맞게 제품 추천부터 맞춤 시공까지 · 서울·경기·인천 무료 방문 견적</p>
+        <ul class="cta-steps"><li>① 창 사진 · 사이즈 보내기</li><li>② 샘플 들고 무료 실측</li><li>③ 맞춤 제작 · 직접 시공</li></ul>
         <div class="cta-buttons">
             <a href="tel:010-8353-5979" class="btn btn-light">📞 전화 상담</a>
-            <a href="http://pf.kakao.com/_XXXXXX" target="_blank" class="btn btn-kakao">💬 카톡 상담</a>
+            <a href="https://pf.kakao.com/_PJixjX" target="_blank" class="btn btn-kakao">💬 카톡 상담</a>
             <a href="inquiry.html" class="btn btn-primary">📋 견적 신청</a>
         </div>
     </div>

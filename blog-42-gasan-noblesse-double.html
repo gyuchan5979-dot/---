@@ -60,6 +60,26 @@
             .related-grid { grid-template-columns: 1fr; }
         }
     </style>
+    <style>
+        .need-solve { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0; }
+        .need-solve div { padding: 20px 22px; border-radius: 14px; background: #f6f3ee; }
+        .need-solve div + div { background: #ece4d8; }
+        .need-solve span { display: block; font-size: 13px; font-weight: 700; color: #9c7652; margin-bottom: 6px; }
+        .need-solve p { margin: 0 !important; font-size: 16px; line-height: 1.7; }
+        .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 28px 0; }
+        .ba-grid figure { position: relative; margin: 0; }
+        .ba-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; display: block; }
+        .ba-grid b { position: absolute; top: 12px; left: 12px; padding: 5px 12px; border-radius: 999px; font-size: 12px; letter-spacing: .06em; background: #222; color: #fff; }
+        .ba-grid figure + figure b { background: #fff; color: #222; }
+        .post-faq details { border-bottom: 1px solid #e5e1da; padding: 16px 0; }
+        .post-faq summary { cursor: pointer; font-weight: 700; list-style: none; }
+        .post-faq summary::before { content: "Q. "; color: #9c7652; }
+        .post-faq details p { margin: 10px 0 0 !important; }
+        .cta-event { display: inline-block; margin-bottom: 12px; padding: 6px 16px; border-radius: 999px; background: #9c7652; color: #fff; font-size: 14px; font-weight: 700; }
+        .cta-steps { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 0 0 20px; padding: 0; list-style: none; }
+        .cta-steps li { padding: 8px 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; color: rgba(255,255,255,.9); font-size: 14px; }
+        @media (max-width: 640px) { .need-solve, .ba-grid { grid-template-columns: 1fr; } }
+    </style>
 </head>
 <body>
 
@@ -139,11 +159,13 @@
 
     <!-- CTA -->
     <div class="post-cta">
+        <span class="cta-event">이번 달 예약 시 10% 할인</span>
         <h3>오피스텔 커튼 · 블라인드, 무료로 견적받아 보세요</h3>
         <p>공간에 맞게 제품 추천부터 맞춤 시공까지 · 서울·경기·인천 무료 방문 견적</p>
+        <ul class="cta-steps"><li>① 창 사진 · 사이즈 보내기</li><li>② 샘플 들고 무료 실측</li><li>③ 맞춤 제작 · 직접 시공</li></ul>
         <div class="cta-buttons">
             <a href="tel:010-8353-5979" class="btn btn-light">📞 전화 상담</a>
-            <a href="http://pf.kakao.com/_XXXXXX" target="_blank" class="btn btn-kakao">💬 카톡 상담</a>
+            <a href="https://pf.kakao.com/_PJixjX" target="_blank" class="btn btn-kakao">💬 카톡 상담</a>
             <a href="inquiry.html" class="btn btn-primary">📋 견적 신청</a>
         </div>
     </div>

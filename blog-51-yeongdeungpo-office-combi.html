@@ -60,6 +60,26 @@
             .related-grid { grid-template-columns: 1fr; }
         }
     </style>
+    <style>
+        .need-solve { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0; }
+        .need-solve div { padding: 20px 22px; border-radius: 14px; background: #f6f3ee; }
+        .need-solve div + div { background: #ece4d8; }
+        .need-solve span { display: block; font-size: 13px; font-weight: 700; color: #9c7652; margin-bottom: 6px; }
+        .need-solve p { margin: 0 !important; font-size: 16px; line-height: 1.7; }
+        .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 28px 0; }
+        .ba-grid figure { position: relative; margin: 0; }
+        .ba-grid img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; display: block; }
+        .ba-grid b { position: absolute; top: 12px; left: 12px; padding: 5px 12px; border-radius: 999px; font-size: 12px; letter-spacing: .06em; background: #222; color: #fff; }
+        .ba-grid figure + figure b { background: #fff; color: #222; }
+        .post-faq details { border-bottom: 1px solid #e5e1da; padding: 16px 0; }
+        .post-faq summary { cursor: pointer; font-weight: 700; list-style: none; }
+        .post-faq summary::before { content: "Q. "; color: #9c7652; }
+        .post-faq details p { margin: 10px 0 0 !important; }
+        .cta-event { display: inline-block; margin-bottom: 12px; padding: 6px 16px; border-radius: 999px; background: #9c7652; color: #fff; font-size: 14px; font-weight: 700; }
+        .cta-steps { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 0 0 20px; padding: 0; list-style: none; }
+        .cta-steps li { padding: 8px 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; color: rgba(255,255,255,.9); font-size: 14px; }
+        @media (max-width: 640px) { .need-solve, .ba-grid { grid-template-columns: 1fr; } }
+    </style>
 </head>
 <body>
 
@@ -93,29 +113,31 @@
             </ul>
         </div>
 
-        <h2>시공 전</h2>
+        <div class="need-solve">
+            <div><span>고객님 고민</span><p>길게 이어진 통유리 연창이라 바깥 건물과 시선이 그대로 마주 보는 사무공간이었어요.</p></div>
+            <div><span>드리움 제안</span><p>연창을 7장으로 나눠 자리마다 따로 조절되게 하고, 칙칙하지 않은 아이보리 콤비로 맞췄습니다.</p></div>
+        </div>
 
-        <figure class="post-figure">
-            <img src="images/blog/real-yeongdeungpo-office-combi-1.jpg" alt="영등포 사무실 블라인드 시공 전 통유리 창" loading="lazy">
-            <figcaption>시공 전</figcaption>
-        </figure>
-
-        <p>블라인드 없이 바깥 건물과 시선이 그대로 마주 보는 통유리 창이었어요.</p>
+        <h2>시공 전 · 후</h2>
+        <div class="ba-grid">
+            <figure><b>BEFORE</b><img src="images/blog/real-yeongdeungpo-office-combi-before.jpg" alt="서울 영등포 · 사무실 시공 전" loading="lazy"></figure>
+            <figure><b>AFTER</b><img src="images/blog/real-yeongdeungpo-office-combi-after.jpg" alt="서울 영등포 · 사무실 아이보리 콤비블라인드 시공 후" loading="lazy"></figure>
+        </div>
 
         <h2>아이보리 콤비 — 연창 7장 분할</h2>
 
         <figure class="post-figure">
-            <img src="images/blog/real-yeongdeungpo-office-combi-2.jpg" alt="영등포 이앤씨 드림타워 사무실 아이보리 콤비블라인드" loading="lazy">
+            <img src="images/blog/real-yeongdeungpo-office-combi-1.jpg" alt="영등포 이앤씨 드림타워 사무실 아이보리 콤비블라인드" loading="lazy">
             <figcaption>사무공간 전체</figcaption>
         </figure>
 
         <figure class="post-figure">
-            <img src="images/blog/real-yeongdeungpo-office-combi-3.jpg" alt="연창을 나눠 내린 콤비블라인드" loading="lazy">
+            <img src="images/blog/real-yeongdeungpo-office-combi-2.jpg" alt="연창을 나눠 내린 콤비블라인드" loading="lazy">
             <figcaption>7장으로 나눈 모습</figcaption>
         </figure>
 
         <figure class="post-figure">
-            <img src="images/blog/real-yeongdeungpo-office-combi-4.jpg" alt="탕비실 쪽 창 콤비블라인드" loading="lazy">
+            <img src="images/blog/real-yeongdeungpo-office-combi-3.jpg" alt="탕비실 쪽 창 콤비블라인드" loading="lazy">
             <figcaption>탕비실 쪽 창</figcaption>
         </figure>
 
@@ -126,11 +148,19 @@
         <h2>콤비 원단 디테일</h2>
 
         <figure class="post-figure">
-            <img src="images/blog/real-yeongdeungpo-office-combi-5.jpg" alt="아이보리 콤비블라인드 원단 디테일" loading="lazy">
+            <img src="images/blog/real-yeongdeungpo-office-combi-4.jpg" alt="아이보리 콤비블라인드 원단 디테일" loading="lazy">
             <figcaption>줄무늬로 빛 조절</figcaption>
         </figure>
 
         <p>줄무늬를 겹치면 시선을 가리고, 엇갈리게 두면 바깥이 은은하게 보여 업무 중 햇빛 조절이 편해요.</p>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="post-faq">
+            <details><summary>사무실 통창은 몇 장으로 나눠야 하나요?</summary><p>창틀(샤시) 선과 책상 위치를 보고 정해요. 자리마다 따로 조절할 수 있게 나누는 게 보통 편합니다.</p></details>
+            <details><summary>사무실 콤비는 무슨 색이 무난한가요?</summary><p>천장 · 벽이 흰색이면 아이보리나 화이트가 밝고 깔끔해요.</p></details>
+        </div>
+
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "사무실 통창은 몇 장으로 나눠야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "창틀(샤시) 선과 책상 위치를 보고 정해요. 자리마다 따로 조절할 수 있게 나누는 게 보통 편합니다."}}, {"@type": "Question", "name": "사무실 콤비는 무슨 색이 무난한가요?", "acceptedAnswer": {"@type": "Answer", "text": "천장 · 벽이 흰색이면 아이보리나 화이트가 밝고 깔끔해요."}}]}</script>
 
         <p>드리움은 <strong>광명 본사에서 직접 실측하고 시공</strong>하며, 서울·경기·인천 전 지역 방문 견적을 무료로 진행합니다. 원단 샘플을 들고 찾아가 창에 직접 대 보며 상담해 드려요.</p>
     </article>
@@ -145,11 +175,13 @@
 
     <!-- CTA -->
     <div class="post-cta">
+        <span class="cta-event">이번 달 예약 시 10% 할인</span>
         <h3>커튼 · 블라인드, 무료로 견적받아 보세요</h3>
         <p>공간에 맞게 제품 추천부터 맞춤 시공까지 · 서울·경기·인천 무료 방문 견적</p>
+        <ul class="cta-steps"><li>① 창 사진 · 사이즈 보내기</li><li>② 샘플 들고 무료 실측</li><li>③ 맞춤 제작 · 직접 시공</li></ul>
         <div class="cta-buttons">
             <a href="tel:010-8353-5979" class="btn btn-light">📞 전화 상담</a>
-            <a href="http://pf.kakao.com/_XXXXXX" target="_blank" class="btn btn-kakao">💬 카톡 상담</a>
+            <a href="https://pf.kakao.com/_PJixjX" target="_blank" class="btn btn-kakao">💬 카톡 상담</a>
             <a href="inquiry.html" class="btn btn-primary">📋 견적 신청</a>
         </div>
     </div>
